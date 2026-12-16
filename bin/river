@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+"""river entry point.
+
+    python3 river/bin/river <command> [options]
+
+Puts the directory that contains the river package (IP_ROOT) first on
+sys.path, then hands over to river.core.main. Kept tiny on purpose: all
+logic lives in the package, where it can be unit-tested.
+"""
+
+import os
+import sys
+
+if sys.version_info < (3, 8):
+    sys.exit("river: Python 3.8 or newer is required (found %d.%d)" % sys.version_info[:2])
+
+# river/bin/river -> river/ -> IP_ROOT. realpath so a symlink to this file still works.
+RIVER_DIR = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+sys.path.insert(0, os.path.dirname(RIVER_DIR))
+
+from river.core.main import main  # noqa: E402
+
+if __name__ == "__main__":
+    sys.exit(main())
